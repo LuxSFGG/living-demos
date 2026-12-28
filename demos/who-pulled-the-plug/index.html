@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who Pulled the Plug?</title>
+<meta name="description" content="The sea has a plughole. Somebody up there has pulled the plug, and down it goes.">
+<meta name="theme-color" content="#1a1420">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<canvas id="stage" tabindex="0" role="application" aria-label="An evening sea with a huge hole in it, a ship going round the rim, and a bath plug hanging from the clouds on a chain. Hold to let the sea run out faster, drag to move the hole. Space or Enter puts the plug back or pulls it out. Arrow keys move the hole and look around."></canvas>
+<header><h1>Who Pulled the Plug?</h1><p id="who" aria-live="polite"></p></header>
+<p id="hint">Hold the sea until it is empty</p>
+<a class="back" href="../../index.html#demos" aria-label="Back to all the sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<nav>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M5 9.7h3L12 6.5v11l-4-3.2H5z"/><path class="on" d="M15 9.4a3.8 3.8 0 0 1 0 5.2M17.4 7.2a7 7 0 0 1 0 9.6"/><path class="off" d="m15.3 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button>
+</nav>
+<script src="live.js"></script><script src="things.js"></script><script src="sea.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</html>

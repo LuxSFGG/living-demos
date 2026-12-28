@@ -1,0 +1,12 @@
+/* animals.js - who they are. Lengths count the eyeball's radius as 1, angles are radians, colours are linear light. */
+window.ANIMALS = [
+  // hole: half size of the opening in the face; iris: its radius; pupil: 0 upright slit, 1 round, 2 lying bar; slit: narrowest, widest half width; lids: how far the upper and lower lid open
+  { name: 'Tree frog', hole: [.97, .93], tilt: 0, iris: .84, pupil: 0, slit: [.10, .62], lids: [1.12, -.98], rim: .30, lip: [.55, .62, .10], white: [.03, .04, .01], wet: .82, sss: [.35, .8, .05], shine: [1, .35, .10], key: [1.0, 1.02, .86], sky: [.34, .55, .42] },
+  { name: 'Eagle owl', hole: [.96, .94], tilt: 0, iris: .88, pupil: 1, slit: [.26, .74], lids: [1.02, -1.08], rim: .24, lip: [.035, .02, .015], white: [.02, .012, .01], wet: .05, sss: [.8, .45, .2], shine: [1, .55, .12], key: [1.05, .98, .90], sky: [.32, .42, .62] },
+  { name: 'Crocodile', hole: [1.02, .74], tilt: -.10, iris: .86, pupil: 0, slit: [.05, .46], lids: [.66, -.62], rim: .40, lip: [.10, .075, .03], white: [.07, .055, .02], wet: .45, sss: [.7, .5, .15], shine: [1, .16, .04], key: [1.3, .92, .55], sky: [.36, .38, .52] },
+  { name: 'Blue-ringed octopus', hole: [1.0, .80], tilt: .06, iris: .87, pupil: 2, slit: [.07, .42], lids: [.70, -.62], rim: .36, lip: [.42, .18, .12], white: [.55, .42, .30], wet: .80, sss: [1, .35, .2], shine: [.35, .8, 1], key: [.72, 1.02, 1.08], sky: [.16, .50, .62] },
+  { name: 'Chameleon', hole: [.70, .68], tilt: 0, iris: .64, pupil: 1, slit: [.30, .62], lids: [.80, -.80], rim: .62, lip: [.10, .22, .12], white: [.10, .07, .03], wet: .35, sss: [.5, .8, .3], shine: [.8, 1, .4], key: [1.15, 1.05, .85], sky: [.38, .52, .62] },
+  { name: 'Black panther', hole: [1.03, .82], tilt: .16, iris: .86, pupil: 1, slit: [.20, .78], lids: [.74, -.74], rim: .22, lip: [.022, .018, .020], white: [.16, .13, .11], wet: .16, sss: [.5, .3, .2], shine: [.45, 1, .30], key: [.86, .95, 1.15], sky: [.30, .42, .66] },
+  { name: 'Elephant', hole: [1.05, .72], tilt: -.05, iris: .74, pupil: 1, slit: [.22, .52], lids: [.60, -.50], rim: .30, lip: [.10, .06, .05], white: [.30, .20, .15], wet: .12, sss: [.8, .4, .25], shine: [1, .7, .4], key: [1.28, 1.02, .74], sky: [.34, .42, .56] },
+  { name: 'Nobody knows', hole: [1.0, .92], tilt: 0, iris: .90, pupil: 1, slit: [.42, .66], lids: [.98, -.98], rim: .28, lip: [.02, .02, .06], white: [.0, .0, .005], wet: .55, sss: [.3, .2, .8], shine: [.75, .8, 1], key: [.62, .66, 1.15], sky: [.26, .24, .62] },
+];

@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: Marble, sea and steps are designed in the synth Walzer, with recorded claves and hand drums (VCSL, CC0). Walzer is used under the MIT License, see sound-notice.txt.

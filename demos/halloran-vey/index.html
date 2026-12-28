@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halloran Vey, opal cutters (concept site)</title>
+<meta name="description" content="Opals you can turn in your hand before you buy. A concept site for a fictional firm of opal cutters.">
+<meta name="theme-color" content="#cfdbe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='10' rx='9' ry='7' fill='%23122a4d'/%3E%3Cpath d='M4 9l5-3 2 4z' fill='%2316c79a'/%3E%3Cpath d='M11 10l5-2-2 5z' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="hero" id="top">
+  <div class="name"><a href="#top">Halloran Vey</a><span>Opal cutters. A concept site.</span></div>
+  <a class="seeit" href="#approval">Have one sent</a>
+  <h1 data-cut>You can’t photograph an opal. So tilt this one.</h1>
+
+  <div class="hold" id="hold" tabindex="0" role="application" aria-label="An opal you can turn. Arrow keys tilt it, Enter turns it over.">
+    <img class="still" alt="A black opal, seen from above" src="stones/ferry.webp">
+  </div>
+  <p class="hint" id="hint">Drag the stone</p>
+  <button class="gyro" id="gyro" hidden>Let it follow my phone</button>
+
+  <div class="note" id="note" aria-live="polite">
+    <b id="n-name">Night Ferry</b>
+    <span id="n-kind">black opal, harlequin</span>
+    <span id="n-more">red to green as it rolls left</span>
+    <strong><span id="n-ct">6.42 ct</span> <span id="n-price">£4,200</span></strong>
+  </div>
+  <button class="loupe" id="loupe" aria-pressed="false">Use the loupe</button>
+
+  <fieldset class="tray" id="stones">
+    <legend>Four stones on the bench</legend>
+    <label><input type="radio" name="stone" value="ferry" checked><i><img src="stones/ferry.webp" alt="" width="96" height="96"></i><span>Night Ferry</span></label>
+    <label><input type="radio" name="stone" value="water"><i><img src="stones/water.webp" alt="" width="96" height="96"></i><span>Low Water</span></label>
+    <label><input type="radio" name="stone" value="iron"><i><img src="stones/iron.webp" alt="" width="96" height="96"></i><span>Ironbark</span></label>
+    <label><input type="radio" name="stone" value="frost"><i><img src="stones/frost.webp" alt="" width="96" height="96"></i><span>First Frost</span></label>
+  </fieldset>
+</header>
+
+<main>
+  <section class="inside" id="inside" aria-labelledby="h-in">
+    <div class="words">
+      <h2 id="h-in" data-cut="pale">The colour is not in the stone</h2>
+      <p>You are inside it now. These are spheres of glass, hundreds of times thinner than a hair, stacked like oranges on a stall. Daylight goes in white, and each stack sends back one colour, only while something moves: the stone, the lamp or you.</p>
+      <p>Press on them. Push the spheres apart and the colour runs towards red. Scribble until the stack falls out of order and there is no colour at all: that is ordinary opal, and it is worth nothing.</p>
+      <label class="size"><span>Size of the spheres</span><input type="range" id="nm" min="170" max="330" step="2" value="236" aria-describedby="nmsay"></label>
+      <p class="pen" id="nmsay" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="evening dusk" id="evening" aria-labelledby="h-light">
+    <div class="hold" id="hold2"><img class="still" alt="" src="stones/ferry.webp"></div>
+    <div class="words">
+      <h2 id="h-light" data-cut="dusk">You will mostly wear it in the evening</h2>
+      <div class="switch" role="radiogroup" aria-labelledby="h-light">
+        <label><input type="radio" name="light" value="0"><span>By the window</span></label>
+        <label><input type="radio" name="light" value="1"><span>Under a lamp</span></label>
+        <label><input type="radio" name="light" value="2" checked><span>At dinner</span></label>
+      </div>
+      <button class="snuff" id="snuff">Blow out the candle</button>
+      <p>So judge it there too. A stone that blazes by the window can go quiet at dinner. Change the light, then <span id="lightdo">drag the candle round the stone</span>.</p>
+    </div>
+  </section>
+
+  <section class="judge dusk" id="judge" aria-labelledby="h-judge">
+    <div class="hold" id="hold3"><img class="still" alt="" src="stones/ferry.webp"></div>
+    <div class="words">
+      <h2 id="h-judge" data-cut="dusk">What we look for</h2>
+      <div class="tabs">
+        <button data-test="turn" aria-pressed="false">No dead side</button>
+        <button data-test="dim" aria-pressed="false">Red, last</button>
+        <button data-test="pattern" aria-pressed="false">Its pattern</button>
+      </div>
+      <div class="panel" data-panel="turn"><p>Turn it right round. The ring keeps the colour it shows from every side. If one side stays dark, that is the side you will always be wearing.</p><p class="pen" id="turnsay" aria-live="polite"></p></div>
+      <div class="panel" data-panel="dim" hidden><p>Blue comes easily. Red needs the largest spheres and the most light, so turn the lamp down and see how long it stays.</p><label class="size"><span>Lamp</span><input type="range" id="dim" min="0" max="100" value="100"></label></div>
+      <div class="panel" data-panel="pattern" hidden><p>Harlequin is patchwork. Pinfire is dust. A rolling flash crosses the whole stone at once, like a door opening. A ribbon runs with the rock.</p><p class="pen" id="patsay" aria-live="polite"></p><button type="button" id="other">Show me another stone</button></div>
+    </div>
+  </section>
+
+  <section class="approval" id="approval" aria-labelledby="h-app">
+    <div class="say">
+      <h2 id="h-app" data-cut>Seven days in your pocket</h2>
+      <p>We post the stone to you, folded in paper like this, insured and unset. Take it to dinner. Lose an afternoon to it. Then buy it, or send it back.</p>
+      <p>If it stays, we cut the setting to fit the stone and never the other way round.</p>
+    </div>
+    <div class="hold" id="hold4"><img class="still" alt="" src="stones/ferry.webp"><p class="label" id="label" aria-hidden="true"></p></div>
+    <form id="form" novalidate>
+      <label>Send me<select id="wanted" name="stone"></select></label>
+      <label>Your name<input name="name" autocomplete="name" maxlength="40"></label>
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+      <button id="send">Fold it up and send it</button>
+    </form>
+    <p id="said" role="status"></p>
+  </section>
+</main>
+<footer>This is a concept site. Halloran Vey is a fictional firm, these stones exist only as arithmetic, and the form sends nothing.</footer>
+<script src="live.js"></script>
+<script src="glass.js"></script>
+<script src="opal.js"></script>
+</body>
+</html>

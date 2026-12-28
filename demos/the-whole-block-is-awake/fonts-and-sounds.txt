@@ -1,0 +1,2 @@
+Font: Karla (SIL Open Font License, see fonts/OFL-karla.txt).
+Sounds: recordings from the Versilian Community Sample Library and VSCO 2 Community Edition (CC0), arranged and played by our own code.

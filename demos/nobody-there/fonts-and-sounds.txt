@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: silk is shaped noise made by our own code; hooves and steps are made from recordings of the Versilian Community Sample Library (VCSL), dedicated to the public domain under CC0 1.0, with shaped noise.

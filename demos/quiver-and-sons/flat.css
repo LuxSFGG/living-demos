@@ -1,0 +1,25 @@
+/* The still version: no WebGL2, or no script at all. The same garden and the same jelly, as pictures the site's own world was asked to pose for. */
+#world,.poke{display:none}
+h1,h2{color:var(--taste);text-shadow:0 0 14px #fff8e2,0 0 5px #fff8e2,0 2px 0 #fff8e2}
+.bar{text-shadow:0 0 8px #fff8e2,0 0 3px #fff8e2}
+.pad{box-shadow:inset 0 3px 0 rgba(255,255,255,.32),inset 0 -4px 0 rgba(70,0,20,.35),0 5px 9px rgba(60,20,0,.3)}
+.stage{background:url(jelly.webp) 50% 78%/min(100%,150vh) auto no-repeat;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent)}
+.stage{aspect-ratio:86/56;height:auto!important;width:min(100%,calc(86/56*82vh));margin-inline:auto;background-position:50% 50%;background-size:100% auto}
+.shop .stage{flex:none;margin-top:auto;margin-bottom:4vh}
+.shop{height:auto;min-height:100vh;min-height:100svh}
+.scene .stage{position:relative}
+.claim{background:linear-gradient(#d8143f,#b00a33)}
+.moulds i,.tastes i{background:url(minis.webp) no-repeat;height:auto!important;aspect-ratio:160/150;width:min(100%,84px);margin:0 auto;background-size:800% 100%;background-position:calc(var(--n)*100%/7) 0}
+.tray{--china:#edece8}.tastes i{width:72px}#sound{display:none}.claim{min-height:auto;padding-block:110px}
+[data-key=duchess]{--n:0}[data-key=ring]{--n:1}[data-key=tower]{--n:2}[data-key=pudding]{--n:3}[data-key=raspberry]{--n:4}[data-key=lime]{--n:5}[data-key=orange]{--n:6}[data-key=blackcurrant]{--n:7}
+.groove{height:48px}
+input[type=range]{background:linear-gradient(var(--taste),var(--taste)) 50% 50%/100% 10px no-repeat;border-radius:9px}
+input[type=range]::-webkit-slider-thumb{width:44px;height:44px;border-radius:46% 46% 24% 24%;background:var(--taste);box-shadow:inset 0 5px 6px rgba(255,255,255,.45),0 3px 6px rgba(60,20,0,.4)}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:46% 46% 24% 24%;background:var(--taste);box-shadow:inset 0 5px 6px rgba(255,255,255,.45),0 3px 6px rgba(60,20,0,.4)}
+.name,.says{display:none}
+.asks{gap:28px;padding-block:20px 60px}
+.last .stage{height:auto!important}
+@media (min-width:860px),(orientation:landscape) and (min-width:560px){.scene .stage{position:sticky;top:calc(50vh - 28vw*.65);align-self:start;width:100%}.last .stage{top:0;align-self:center}
+  .shop .stage{position:absolute;bottom:2vh;top:auto;left:50%;transform:translateX(-50%);width:min(66vw,96vh);margin:0}.shop{height:100vh;height:100svh}}
+@media (max-height:480px) and (orientation:landscape){.shop .stage{left:auto;right:0;transform:none;width:min(54vw,118vh)}}
+.asks .pad,#eat{display:none}

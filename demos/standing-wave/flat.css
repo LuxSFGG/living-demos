@@ -1,0 +1,20 @@
+/* The still version: no WebGL2, or no script at all. The same round things, as pictures the site's own printer made of them. */
+#world{display:none}
+body{background:var(--page)}
+.brand,h2,.row b,.rules b{text-shadow:.02em .03em var(--side),.04em .06em var(--side),.06em .09em var(--side)}
+.slot{border-radius:50%;background:center/100% url(st-green.webp);box-shadow:10px 14px 0 var(--side)}
+[data-drink=red] .sleeve .slot{background-image:url(st-red.webp)}[data-drink=amber] .sleeve .slot{background-image:url(st-amber.webp)}[data-drink=blue] .sleeve .slot{background-image:url(st-blue.webp)}
+.sleeve .slot{width:min(92vw,90cqh)}
+.what{height:auto;padding:40px 0;background:#0d6b45;color:#ffd3e2}.what .stage,.what p{position:relative;min-height:0;height:auto;margin:0}.what .stage{container-type:inline-size;height:min(96vw,80vh);overflow:visible}.what .slot{width:min(88vw,76vh);top:50%;background-image:url(st-cone.webp)}.what p{padding:30px var(--padr) 20px var(--pad)}
+.scene{display:block!important;padding:0!important}.menu .stage{display:none}.menu h2{padding:40px var(--pad) 20px}.menu .under{padding:0}
+.row{min-height:0;padding:30px var(--padr) 40px var(--pad);background:var(--page);color:var(--ink)}
+.row[data-k=green]{--page:#0d6b45;--ink:#ffd3e2;--side:#05351f}.row[data-k=red]{--page:#f0412a;--ink:#2b0713;--side:#a8141d}.row[data-k=amber]{--page:#f6ae1b;--ink:#3a1505;--side:#b4560a}.row[data-k=blue]{--page:#2742c9;--ink:#ffe27a;--side:#0f1b74}
+.row::before{content:'';display:block;width:min(74vw,20rem);aspect-ratio:1;margin:0 auto 26px;border-radius:50%;background:center/100% url(st-green.webp);box-shadow:8px 11px 0 var(--side)}
+.row[data-k=red]::before{background-image:url(st-red.webp)}.row[data-k=amber]::before{background-image:url(st-amber.webp)}.row[data-k=blue]::before{background-image:url(st-blue.webp)}
+.rules .stage,.seat .stage{position:relative!important;height:min(100vw,80vh)!important;margin-top:40px}.rules .slot{width:min(84vw,70vh)!important;left:50%!important;background-image:url(st-record.webp)}.seat .slot{width:min(94vw,76vh)!important;left:50%!important;background-image:url(st-bar.webp);box-shadow:none;border-radius:0}
+.rules .under,.seat .under{padding:20px var(--padr) 30px var(--pad)!important}.rules li{min-height:0;padding-bottom:26px}.rules li span{position:static}.hint{display:none}
+.play,.how,#mine,.mini,.four{display:none}
+@media (min-width:860px),(orientation:landscape) and (min-width:560px){.sleeve .slot{width:min(46vw,88vh);left:50%;top:50%}
+  .what{display:grid;grid-template-columns:1fr 1fr;align-items:center}.what p{padding:0 var(--padr) 0 0}.what .stage{height:min(50vw,90vh)}.what .slot{width:min(42vw,80vh)}
+  .row{display:grid;grid-template-columns:min(30vw,22rem) 1fr;column-gap:5vw;align-content:center;grid-template-rows:1fr auto auto auto auto 1fr}.row::before{grid-row:1/7;width:100%;margin:0}.row>*:not(input){grid-column:2}.row b{grid-row:2}.row span{grid-row:3}.row i{grid-row:4}.row em{grid-row:5}.row em{justify-self:start}
+  .rules,.seat{display:grid!important;grid-template-columns:1fr 1fr;align-items:center}.rules .stage,.seat .stage{margin:0;height:min(50vw,96vh)!important}.rules .slot,.seat .slot{width:min(42vw,84vh)!important}.under{padding-block:40px!important}}

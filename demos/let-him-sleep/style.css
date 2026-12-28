@@ -1,0 +1,20 @@
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;background:#070508;overflow:hidden;overscroll-behavior:none}
+body{font:500 1.0625rem/1.3 Georgia,"Times New Roman",serif;color:#f6e3bd;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom;outline:0;cursor:crosshair}
+body.still{background:#070508 url(still.webp) center/cover no-repeat}
+@media (min-aspect-ratio:1/1){body.still{background-image:url(still-wide.webp)}}
+header{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));pointer-events:none}
+h1{font-size:1.1875rem;font-weight:500;font-style:italic;letter-spacing:.01em;text-shadow:0 0 3px #000b,0 1px 12px #000a}
+#hint{position:fixed;left:50%;bottom:max(calc(3.4rem + 14px),calc(env(safe-area-inset-bottom) + 3.4rem));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:1.375rem;pointer-events:none;text-shadow:0 0 3px #000c,0 1px 14px #000c;transition:opacity .9s}
+#hint.gone{opacity:0}
+nav{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));display:flex}
+nav a,nav button{width:48px;height:48px;display:grid;place-items:center;background:radial-gradient(closest-side,#0009 60%,#0000);border:0;color:inherit;cursor:pointer;border-radius:50%}
+nav [hidden]{display:none}
+nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px #000c)}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}#sound[data-wait] svg{opacity:.45}
+a:focus-visible,button:focus-visible{outline:2px solid #ffd27a;outline-offset:-4px}
+canvas:focus-visible{box-shadow:inset 0 0 0 3px #ffd27a}
+@media (max-height:480px){#hint{left:auto;right:calc(max(8px,env(safe-area-inset-right)) + 108px);transform:none;bottom:max(13px,env(safe-area-inset-bottom));font-size:1.25rem}}
+body:not(.still)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom) + 4.5rem);background:linear-gradient(#0000,#0009 60%,#000b);pointer-events:none}
+header,nav,#hint{z-index:1}

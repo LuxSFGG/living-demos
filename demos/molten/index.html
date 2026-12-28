@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Molten, websites that move when you touch them (concept site)</title>
+<meta name="description" content="Websites that move when you touch them. A concept site for a fictional studio.">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2307080d'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23ff9a3c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="oil" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="mark" href="#top" translate="no">Molten</a>
+  <nav aria-label="Main"><a class="wide" href="#work">What we build</a><a class="wide" href="#light">How it runs</a><a class="pill" href="#contact">Start a project</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <h1 aria-label="Molten" translate="no" data-metal><span>MOL</span><span>TEN</span></h1>
+    <div class="foot"><div class="soap">
+      <p class="lede">We build websites that move when you touch them.</p>
+      <p class="hint" id="hint">Stir the oil. Hold a letter until it runs.</p>
+      <p class="acts"><button class="line" id="melt" type="button">Melt the name</button></p>
+    </div></div>
+  </section>
+
+  <section class="scene" id="work">
+    <div class="words">
+      <h2 data-metal>Liquid lettering</h2>
+      <div class="soap"><p class="tag">What we build, 1 of 4</p><p>Your name standing in a real liquid, not a film of one. Write it here: the rest of this page will use it.</p>
+      <label for="yname">Your name or brand</label>
+      <input id="yname" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Write it here">
+      <p class="acts"><button class="line" id="keep" type="button">Keep a picture of it</button></p></div>
+    </div>
+    <div class="seat" id="seat-name"><p class="cast" id="yours" translate="no" data-metal>YOURS</p></div>
+  </section>
+
+  <section class="scene flip">
+    <div class="words">
+      <h2 data-metal>Particle logos</h2>
+      <div class="soap"><p class="tag">What we build, 2 of 4</p><p>Your mark, made of 12,000 points and carried by the same oil. <span class="moves">Sweep it away and it finds its way back.</span></p></div>
+    </div>
+    <div class="seat soap" id="seat-points" role="img" aria-label="A drop made of thousands of points"></div>
+  </section>
+
+  <section class="scene">
+    <div class="words">
+      <h2 data-metal>Tilt scenes</h2>
+      <div class="soap"><p class="tag">What we build, 3 of 4</p><p>The screen as a window into a place. <span id="tiltsay">Move the mouse and look round the edge.</span></p>
+      <p class="acts"><button class="line" id="tilt" type="button" hidden>Let it feel the tilt</button></p></div>
+    </div>
+    <div class="seat tall" id="seat-well" role="img" aria-label="A deep shaft of coloured oil with a glow at the bottom"></div>
+  </section>
+
+  <section class="scene flip">
+    <div class="words">
+      <h2 data-metal>Pages that hear music</h2>
+      <div class="soap"><p class="tag">What we build, 4 of 4</p><p>Pictures that move to your track, beat by beat, for album drops, launches and events. This tune is made by the page itself.</p>
+      <p class="acts"><button class="gold" id="play" type="button" aria-pressed="false">Play it</button></p></div>
+    </div>
+    <div class="seat" id="seat-sound"></div>
+  </section>
+
+  <section class="scene" id="light">
+    <div class="words">
+      <h2 data-metal>It stops when you do</h2>
+      <div class="soap"><p>A page that moves does not have to be a heavy one. <span class="moves">Take your hands off and watch the number.</span></p>
+      <p class="meter"><b id="fps">0</b> <span id="fpssay">frames drawn in the last second</span></p></div>
+    </div>
+    <div class="seat facts"><div class="soap"><dl>
+        <div><dt>The whole page, fonts included</dt><dd id="kb">161 KB</dd></div>
+        <div class="cells"><dt>Cells the oil is worked out on</dt><dd id="cells">128 × 205</dd></div>
+        <div><dt>Libraries</dt><dd>None</dd></div>
+      </dl>
+      <p class="acts"><button class="line" id="works" type="button" aria-pressed="false">Show the works</button></p></div></div>
+  </section>
+
+  <section class="run" id="how">
+    <h2 data-metal>How a project runs</h2>
+    <div class="seat" id="seat-run"><p class="cast" id="build" translate="no" data-metal>MOLTEN</p></div>
+    <div class="steps">
+      <ol id="steps">
+        <li><div class="soap"><button type="button">1. Brief</button><p>Your brand, the feeling you want, and where the site will live. We draw it before we build it.</p></div></li>
+        <li><div class="soap"><button type="button">2. Phone prototype</button><p>A rough working link on your own phone, so you feel the motion before anything is final.</p></div></li>
+        <li><div class="soap"><button type="button">3. Build</button><p>Artwork, motion, sound and words, tuned until ordinary phones run it smoothly.</p></div></li>
+        <li><div class="soap"><button type="button">4. Launch</button><p>Out it goes, with a still version for older browsers so nobody meets a blank screen.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="words">
+      <h2 data-metal>Something to launch?</h2>
+      <div class="soap"><p>Tell us what you are launching and we will send back a link to try on your phone. A page like this one takes about six weeks and starts at £9,000 (example figures, like the studio).</p></div>
+    </div>
+    <form id="ask" class="soap" novalidate>
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="name@company.com">
+      <label for="brief">What should move?</label>
+      <textarea id="brief" rows="3" placeholder="A launch page for our new drink, something that feels like pouring it"></textarea>
+      <button class="gold" id="send" type="submit">Send the brief</button>
+    </form>
+    <div class="mould soap" id="mould" aria-hidden="true"><p class="cast" id="thanks" data-metal data-later>THANK YOU</p></div>
+    <p id="said" class="soap" role="status"></p>
+  </section>
+</main>
+<footer><p class="soap">Molten is a fictional studio and this is a concept site. The form sends nothing.</p></footer>
+<script src="live.js"></script>
+<script src="oil.js"></script>
+<script src="sounds.js"></script>
+<script src="reel.js"></script>
+<script src="molten.js"></script>
+</body>
+</html>

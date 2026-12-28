@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: The waltz is our own, played by the synth Walzer with its own strings, bass and chimes and with recorded harp, flute, clarinet, violin, bells (VCSL, CC0) and plucked violas (VSCO 2 CE, CC0). Skin and water are designed in the same synth. Walzer is used under the MIT License, see sound-notice.txt.

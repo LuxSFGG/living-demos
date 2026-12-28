@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: The knife in the fruit is worked out by our own code; sea, juice and bubbles are designed in the synth Walzer; the table is wood and hand drums (VCSL, CC0) played by it. Walzer is used under the MIT License, see sound-notice.txt.

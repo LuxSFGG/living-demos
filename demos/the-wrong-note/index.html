@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wrong Note</title>
+<meta name="description" content="Six cats sing a waltz by the river. One of them always sings the same wrong note. Wait for it.">
+<meta name="theme-color" content="#1a1233">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<canvas id="stage" tabindex="0" role="application" aria-label="Six cats on a jetty at night. Space starts and stops the song. Keys 1 to 6 make one cat sing, arrow up and down choose how high. Cat 6, the orange one, knows only one note."></canvas>
+<h1>The Wrong Note</h1>
+<p id="hint" class="gone" role="status"></p>
+<button id="go" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z"/><path class="stop" d="M7 7h10v10H7z"/></svg><span>Let them sing</span></button>
+<a class="back" href="../../index.html#demos" aria-label="Back to all the sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<nav><button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.7h3L12 6.5v11l-4-3.2H5z"/><path class="on" d="M15 9.4a3.8 3.8 0 0 1 0 5.2M17.4 7.2a7 7 0 0 1 0 9.6"/><path class="off" d="m15.3 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button></nav>
+<script src="live.js"></script><script src="cat.js"></script><script src="film.js"></script><script src="draw.js"></script><script src="song.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</html>

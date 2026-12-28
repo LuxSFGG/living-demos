@@ -1,0 +1,5 @@
+Fonts: Suez One and Alegreya Sans, both SIL Open Font Licence 1.1 (texts in fonts/).
+Recorded sounds in snd.webm and snd.m4a: tubular bells, triangle and woodblock from the Versilian Community Sample Library; Nepalese bells, French horn and trombone
+(the fog horn, with a bassoon) and oboe (bent into the call of a gull) from VSCO 2 Community Edition and the same library,
+both by Versilian Studios, both CC0 1.0 (public domain). Everything else that can be heard is shaped noise made by the page.
+The pictures in rooms/ were calculated for this site by a light-tracing program written for it. No photographs, no picture generators, no 3D files.

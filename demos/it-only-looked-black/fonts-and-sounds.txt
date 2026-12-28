@@ -1,0 +1,3 @@
+Lettering: Afacad Flux, SIL Open Font License 1.1 (fonts/OFL-afacadflux.txt).
+Music: our own tune, played on recordings of folk harp, flute, glockenspiel and shaker from VCSL (CC0). Water, paper and nib are worked out by our own code; the pen's first touch is a wood block (VCSL, CC0).
+Sounds: The tune is our own, played by the synth Walzer with its own voices and with recorded flute, harp, clarinet, violin and glockenspiel (VCSL and VSCO 2 CE, CC0). Water, paper and nib are designed in the same synth. Walzer is used under the MIT License, see sound-notice.txt.

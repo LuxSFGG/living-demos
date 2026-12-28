@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="description" content="A dark tree in the snow, and a small light that you carry. Light every candle and see what the sky says.">
+<meta name="theme-color" content="#060b18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23060b18'/%3E%3Cpath d='M10 1.5l1.7 6.8 6.8 1.7-6.8 1.7L10 18.5l-1.7-6.8L1.5 10l6.8-1.7z' fill='%23ffc86e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Merry Christmas</h1>
+<canvas id="stage" tabindex="0" role="img" aria-label="A snowy night with a dark fir tree. You carry a small light; where it passes, candles begin to burn. When all of them burn, a star rises to the top and Merry Christmas is written in the sky. Move over the tree, or use the arrow keys."></canvas>
+<a class="back" href="../../index.html#demos" aria-label="Back to the gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<button class="ear" id="ear" type="button" aria-pressed="false" aria-label="Turn the music on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<div class="foot"><p id="hint" aria-live="polite"></p><button id="again" type="button" hidden>Light it again</button></div>
+<script src="live.js"></script>
+<script src="score.js"></script>
+<script src="music.js"></script>
+<script src="fx.js"></script>
+<script src="words.js"></script>
+<script src="world.js"></script>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

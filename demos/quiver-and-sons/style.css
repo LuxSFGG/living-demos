@@ -1,0 +1,133 @@
+@font-face{font-family:Modak;src:url(fonts/Modak-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Karla;src:url(fonts/Karla-400-700.woff2) format('woff2');font-weight:400 700;font-display:swap}
+/* One garden party fills the window (canvas#world). The page lies on top of it: words only, no boxes of its own.
+   While .live is on the root, the letters of headings, trays, buttons and shelves are drawn in the picture. Without it, plain CSS stands in. */
+:root{--china:#f3f1e8;--ink:#3b0a1c;--milk:#fffbf0;--taste:#c40a35;--blue:#2a5bb5;--pad:max(18px,env(safe-area-inset-left,0px));--padr:max(18px,env(safe-area-inset-right,0px));--stage:43vh}
+@supports (height:1svh){:root{--stage:43svh}}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;background:#8fc9ef url(garden.webp) 50% 50%/cover no-repeat fixed;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:500 1.14rem/1.42 Karla,'Segoe UI',sans-serif;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+h1,h2,h3,p,fieldset{margin:0}
+h1,h2,button,.pad,legend,.lab,h3{font-family:Modak,'Arial Black',sans-serif;font-weight:400}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:8px}
+#world{position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;opacity:0;transition:opacity .5s}
+.live #world{opacity:1}
+[hidden]{display:none!important}
+
+/* letters, buttons and china: the picture draws them, the page keeps the words */
+.jel{color:var(--taste);user-select:none;-webkit-user-select:none;cursor:grab}
+.live .jel{color:transparent}
+.pad{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:0;padding:.42em .95em .3em;border-radius:18px;font-size:1.4rem;line-height:1;color:var(--milk);background:var(--taste);text-decoration:none;cursor:pointer;touch-action:manipulation;text-shadow:0 1px 3px rgba(40,0,15,.55)}
+.live .pad{background:none}
+.tray{border-radius:24px;background:var(--china);box-shadow:inset 0 0 0 7px var(--china),inset 0 0 0 9px var(--blue)}
+.live .tray{background:none;box-shadow:none}
+
+/* ---------- shop window ---------- */
+.shop{position:relative;height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column}
+.bar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top,0px)) var(--padr) 0 var(--pad);font-weight:700;line-height:1.15}
+.tag{margin-right:auto;white-space:nowrap}.bar .pad,.sound{white-space:nowrap}.tag span{display:block}
+.bar .pad{font-size:1.2rem;min-height:46px}
+.sound{font:700 1rem/1.1 Karla,sans-serif;color:var(--ink);background:none;border:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;min-height:46px;padding:0 6px;cursor:pointer}
+h1{font-size:min(28.5vw,19vh);line-height:.98;letter-spacing:-.01em;padding:0 0 0 calc(var(--pad) - .03em);white-space:nowrap}
+h1 span{display:block;font-size:.60em;line-height:1.12}
+.pitch{align-self:flex-start;margin:22px var(--pad) 0;padding:14px 20px 15px;font-weight:700;font-size:1.2rem;line-height:1.2;max-width:14.2em;text-wrap:balance;border-radius:16px}
+.stage{position:relative}
+.shop .stage{flex:1;min-height:0}
+.poke{position:absolute;left:var(--pad);bottom:max(16px,env(safe-area-inset-bottom,0px));font:400 min(1.9rem,7.6vw)/1 Modak,sans-serif;transition:opacity .4s;pointer-events:none;text-shadow:0 0 10px #fff6dc,0 0 4px #fff6dc}
+.shake{position:absolute;right:var(--padr);bottom:14px;font-size:1.3rem}
+
+/* ---------- inside the jelly ---------- */
+.claim{position:relative;min-height:128vh;display:grid;align-items:center;padding:150px var(--padr) 190px var(--pad);color:var(--milk);margin-top:0}
+.claim p{font-weight:700;font-size:clamp(1.72rem,7.9vw,3.7rem);line-height:1.13;letter-spacing:-.022em;max-width:17.5em;text-shadow:0 1px 14px rgba(50,0,20,.45);cursor:default}
+.claim span{display:inline-block;will-change:auto}
+html:not(.live) .claim{background:var(--taste)}
+
+/* ---------- a scene: the jelly stays in view, the china goes under the shelf it stands on ---------- */
+.scene{position:relative;padding:120px 0 90px}
+h2{font-size:clamp(3.3rem,16.4vw,8.4rem);line-height:.92;letter-spacing:-.01em;padding:0 var(--padr) 0 var(--pad)}
+.scene .stage{position:sticky;top:0;height:var(--stage)}
+.under{position:relative;padding:0 max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px))}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 20px 24px}
+fieldset{border:0;padding:0;min-width:0}
+legend,.lab{font-size:1.75rem;line-height:1;padding:0;margin-bottom:4px;display:block}
+.moulds,.tastes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
+legend{grid-column:1/-1}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.moulds label,.tastes label{cursor:pointer;text-align:center;font-weight:700;font-size:1rem;letter-spacing:-.035em;line-height:1.1;padding-bottom:6px;scroll-margin:50vh 0 20vh}
+.moulds i,.tastes i{display:block;height:clamp(64px,18.5vw,104px)}
+.tastes{grid-template-columns:1fr .78fr .86fr 1.22fr}
+.tastes i{height:clamp(56px,15.5vw,88px)}
+label:has(:checked)>span{box-shadow:inset 0 -3px var(--taste)}
+label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:2px;border-radius:8px}
+.groove{height:72px;position:relative}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:100%;margin:0;background:none;display:block;cursor:grab;touch-action:pan-y;scroll-margin:50vh 0 20vh}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:82px;height:72px;background:transparent;border:0}
+input[type=range]::-moz-range-thumb{width:82px;height:72px;background:transparent;border:0}
+.ends{display:flex;justify-content:space-between;font-weight:700;gap:8px;font-size:1rem;margin-top:4px}.ends output{text-align:center}
+.when input,.share input{width:100%;font:700 1.25rem/1.2 Karla,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:12px 14px;margin-top:4px;scroll-margin:50vh 0 20vh}
+.when input::placeholder{color:#74535d}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chips .pad{font-size:1.2rem;padding-inline:.5em}
+.sum p:first-child{font-weight:700;font-size:1.22rem;line-height:1.25;margin-bottom:14px;max-width:24em}
+.big{font-size:1.6rem;min-height:58px;width:100%}
+#said{margin-top:14px;font-weight:700}
+.share{margin-top:12px}.share .pad{width:100%}.share input{font-size:1rem;margin-top:10px}
+
+/* ---------- questions ---------- */
+.asks{display:grid;gap:9vh;padding-block:26px 12vh}
+.asks article{padding:24px 22px 24px}
+h3{font-size:clamp(1.7rem,7.3vw,2.7rem);line-height:.98;margin-bottom:8px}
+.asks p{font-size:1.2rem;line-height:1.34;margin-bottom:14px;max-width:26em;font-weight:500}
+.name{position:absolute;left:0;top:0;padding:7px 14px 5px;border-radius:10px;background:var(--china);border:2px solid var(--blue);font-weight:700;font-size:1.05rem;line-height:1.1;will-change:transform}
+.says{position:absolute;left:50%;top:10%;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;transition:transform .25s cubic-bezier(.3,1.8,.5,1),opacity .15s;background:var(--milk);border-radius:18px;padding:.4em .8em .3em;font:400 1.6rem/1 Modak,sans-serif;white-space:nowrap;pointer-events:none}
+.says.on{transform:translateX(-50%);opacity:1}
+
+/* ---------- the last spoonful ---------- */
+.last{min-height:100vh;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.last .stage{position:relative;height:54vh;height:54svh}
+.spoonful{margin:0 8px;padding:22px 22px 18px;display:grid;gap:12px;text-align:center}
+.spoonful p{font-weight:700;font-size:1.22rem;line-height:1.25}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-weight:700}
+footer{margin:14px 8px 0;padding:18px 22px;font-size:1rem;line-height:1.35}
+
+@media (max-width:344px){:root{--pad:max(12px,env(safe-area-inset-left,0px));--padr:max(12px,env(safe-area-inset-right,0px))}.bar{font-size:1rem}.bar .sound{padding:0 3px}}
+@media (max-width:374px){h2{font-size:15.6vw}.moulds label,.tastes label{letter-spacing:-.05em}.pitch{font-size:1.1rem;margin-top:16px;padding:11px 16px}.poke{font-size:1.4rem}.bar{gap:6px}.bar .pad{font-size:1.1rem;padding-inline:.7em}form{padding-inline:16px}.tastes{grid-template-columns:1fr 1.16fr}.tastes label{display:grid;grid-template-columns:54px 1fr;gap:2px;align-items:center;text-align:left}.tastes label>span{justify-self:start}}
+@media (max-height:620px) and (orientation:portrait){h1{font-size:min(25vw,17vh)}.pitch{margin-top:16px;padding:10px 16px;font-size:1.1rem}}
+/* room for two columns */
+@media (min-width:860px),(orientation:landscape) and (min-width:560px){
+  :root{--pad:max(clamp(20px,3.2vw,56px),env(safe-area-inset-left,0px));--padr:max(clamp(20px,3.2vw,56px),env(safe-area-inset-right,0px))}
+  .scene{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:3vw;padding:140px var(--padr) 120px var(--pad)}
+  .scene .stage{height:100vh;height:100svh;grid-column:1;grid-row:1/3}
+  h2{padding:0;font-size:clamp(2.7rem,7.6vw,8rem)}
+  .order h2,.order .under{grid-column:2}.under{padding:0}.order h2{margin-bottom:44px}.order .under{padding-bottom:16vh}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.facts h2{grid-column:1;grid-row:1;margin-bottom:50px}.facts .stage{grid-column:2;grid-row:1/3}.facts .under{grid-column:1;grid-row:2}
+  .asks{gap:46vh;padding-block:0 34vh}.asks article{padding:clamp(20px,2.4vw,38px) clamp(20px,2.6vw,42px)}
+  form{padding:clamp(20px,2.4vw,36px) clamp(18px,2.6vw,42px)}
+  .chips{grid-template-columns:repeat(4,1fr)}@media (max-width:1199px){.chips{grid-template-columns:1fr 1fr}}
+  .last{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;padding-bottom:30px}.last h2{grid-column:1/-1;grid-row:1;text-align:center;justify-self:center}.last .stage{height:72vh;height:72svh;grid-column:1;grid-row:2}.spoonful{grid-column:2;grid-row:2;align-self:center;margin:0;padding:30px}footer{grid-column:1/-1;margin:20px 0 0;text-align:center}
+}
+@media (min-width:860px) and (min-height:481px){
+  h1{font-size:min(16.6vw,31vh);padding:0;text-align:center;line-height:1}h1 span{display:inline;font-size:.6em}
+  .bar{padding-top:16px;gap:20px;font-size:1.15rem}.tag span{display:inline}
+  .pitch{position:absolute;right:3.4vw;bottom:7vh;margin:0;padding:22px 28px;font-size:1.5rem;max-width:11.5em}
+  .poke{font-size:3.6rem;line-height:.86;bottom:7vh;left:3.4vw}.poke span{display:block}
+  .claim{padding:180px 8vw 230px;min-height:125vh}
+  body{font-size:1.2rem}.asks p{font-size:1.35rem}
+}
+/* a phone on its side: the words go beside the jelly */
+@media (max-height:480px) and (orientation:landscape){
+  .shop{min-height:0;height:100vh;height:100svh}
+  .bar{padding-top:6px}.tag span{display:inline}
+  h1{font-size:min(15vw,31vh);max-width:none;line-height:.96}
+  .pitch{margin-top:16px;max-width:15.5em;font-size:1.08rem;padding:10px 16px}
+  .shop .stage{position:absolute;top:0;bottom:0;left:46%;right:0}
+  .poke{left:auto;right:var(--padr);bottom:10px;font-size:1.4rem}.shake{right:var(--padr);bottom:44px}
+  .scene{padding-top:96px;padding-bottom:40px}h2{font-size:8.6vw}.claim{min-height:210vh;padding:110px var(--padr) 150px var(--pad)}.claim p{font-size:1.8rem}
+  .order h2{margin-bottom:26px;font-size:7.6vw}.chips{grid-template-columns:1fr 1fr}.asks{gap:60vh}h3{font-size:clamp(1.6rem,4.4vw,2.2rem)}.last .stage{height:92vh;height:92svh}
+}
+@media (max-height:480px) and (orientation:landscape) and (max-width:759px){
+  .scene{column-gap:2vw}.order{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}form{padding-inline:16px}.moulds{grid-template-columns:1fr 1fr}.tastes{grid-template-columns:1fr 1.2fr}
+  .tastes label{display:grid;grid-template-columns:52px 1fr;gap:2px;align-items:center;text-align:left;letter-spacing:-.05em}.tastes label>span{justify-self:start}.big{font-size:1.4rem}
+}
+@media (hover:hover){.sound:hover,.back:hover{text-decoration-thickness:4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

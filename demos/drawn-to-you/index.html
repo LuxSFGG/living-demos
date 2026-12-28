@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drawn to You</title>
+<meta name="description" content="Black fluid that climbs into sculptures and slams to its own music. You are the magnet.">
+<meta name="theme-color" content="#ffc91f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%23ffc91f'/%3E%3Cpath d='M2 17l2-5 2 3 2-9 2-4 2 4 2 9 2-3 2 5z' fill='%23060607'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" role="img" aria-label="A glossy black fluid that rises from its pool into a sculpture covered in spikes. Move over it, or use the arrow keys, to hold a magnet to it; press, or use the space bar, to strike it."></canvas>
+<a class="back" href="../../index.html#demos" aria-label="Back to the gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<button class="ear" id="ear" type="button" aria-pressed="false" aria-label="Turn the music on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button class="full" id="full" type="button" hidden aria-pressed="false" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="on" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+<div class="words">
+<h1><span>Drawn</span> <span>to You</span></h1>
+<p class="hint">Play it loud. You are the magnet.</p>
+<button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L21 12z"/></svg><span>Play</span></button>
+<div class="forms" id="forms" role="group" aria-label="What it becomes"><button type="button" aria-pressed="true">Spire</button><button type="button" aria-pressed="false">Crown</button><button type="button" aria-pressed="false">Heart</button><button type="button" aria-pressed="false">Dancer</button></div>
+</div>
+<script src="live.js"></script>
+<script src="notes.js"></script>
+<script src="score.js"></script>
+<script src="music.js"></script>
+<script src="small.js"></script>
+<script src="forms.js"></script>
+<script src="fluid.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

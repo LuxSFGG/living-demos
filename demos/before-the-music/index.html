@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Before the Music</title>
+<meta name="description" content="One string in the dark, and somebody at the other end of it.">
+<meta name="theme-color" content="#030304">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<canvas id="stage" tabindex="0" role="application" aria-label="One string of light in the dark. Pull it sideways and let go, or press space. While it sounds, its light shows who is holding the other end. Every note takes you further back. At the end an orchestra waits for you: move up and down, or press the arrow keys, to lead it."></canvas>
+<header><h1>Before the Music</h1></header>
+<p id="hint" aria-live="polite">Pluck the string</p>
+<nav>
+  <a href="../../index.html#demos" aria-label="Back to the gallery"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></a>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Turn the music on"><svg viewBox="0 0 24 24"><path d="M5 9.7h3L12 6.5v11l-4-3.2H5z"/><path class="on" d="M15 9.4a3.8 3.8 0 0 1 0 5.2M17.4 7.2a7 7 0 0 1 0 9.6"/><path class="off" d="m15.3 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button>
+</nav>
+<script src="live.js"></script><script src="view.js"></script><script src="shapes.js"></script><script src="score.js"></script>
+<script src="music.js"></script>
+<script src="fx.js"></script>
+<script src="sound.js"></script><script src="string.js"></script>
+</html>

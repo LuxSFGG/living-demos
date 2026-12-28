@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: made from recordings of the Versilian Community Sample Library (VCSL), dedicated to the public domain under CC0 1.0, and shaped noise.

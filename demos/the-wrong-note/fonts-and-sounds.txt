@@ -1,0 +1,5 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Tune: "The Blue Danube", Johann Strauss, 1867, public domain; own arrangement.
+Cats: real recordings, "Cat Purr & Meow" by Kerzoven and "Meow" by IgnasD (opengameart.org), both dedicated to the public domain under CC0 1.0, pitched and stretched here.
+Strings and drums: Versilian Studios Chamber Orchestra 2 Community Edition and Versilian Community Sample Library, CC0 1.0.
+Strings, harp, drums, bass and the bed of strings are played by the synth Walzer (MIT License, see sound-notice.txt).

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make a Wish</title>
+<meta name="description" content="Every flame on this cake is a ballerina. Blow them out. Go on.">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<canvas id="stage" tabindex="0" role="application" aria-label="A birthday cake in the dark. Every candle flame is a small ballerina made of fire. Tap a candle and she leaps to it and lights it. Swipe to blow them out. Hold and they become one giant dancer. Space leaps, Enter makes the giant, left and right arrows blow."></canvas>
+<header><h1>Make a Wish</h1></header>
+<p id="hint" class="gone" aria-live="polite"></p>
+<a class="back" href="../../index.html#demos" aria-label="Back to all the sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<nav>
+  <button id="mic" type="button" aria-pressed="false" aria-label="Blow for real, with the microphone"><svg viewBox="0 0 24 24"><path d="M3 9h9.5a2.6 2.6 0 1 0-2.5-3.4M3 13h15a2.6 2.6 0 1 1-2.5 3.4M3 17h7a2 2 0 1 1-1.9 2.6"/></svg></button>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M5 9.7h3L12 6.5v11l-4-3.2H5z"/><path class="on" d="M15 9.4a3.8 3.8 0 0 1 0 5.2M17.4 7.2a7 7 0 0 1 0 9.6"/><path class="off" d="m15.3 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button>
+</nav>
+<script src="live.js"></script><script src="pose.js"></script><script src="cake.js"></script><script src="scene.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</html>

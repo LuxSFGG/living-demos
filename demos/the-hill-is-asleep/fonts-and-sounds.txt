@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License 1.1.
+Sounds: Grass, sneeze and the thumping leg are designed in the synth Walzer with recorded hand drums; breath and earth are shaped noise, the door a pair of claves (VCSL, CC0). Walzer is used under the MIT License, see sound-notice.txt.

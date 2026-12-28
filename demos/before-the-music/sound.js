@@ -1,0 +1,14 @@
+/* sound.js - one harp string, then the whole harp, then an orchestra that follows the hand: all recordings of real instruments. Each beat is the next of eight chords; how large the movement is decides how loud and how bright they play, and when the hand is gone they stop. */
+window.Sound = music => {
+  'use strict'; const S = Fx(music, SCORE), me = {}, { min, max, abs, pow } = Math, HARP = SCORE.touch.harp.map(e => e[2]), BASS = [38, 34, 41, 36, 43, 45, 45, 38], INNER = [[50, 57, 62, 65, 69], [46, 58, 62, 65, 70], [53, 57, 60, 65, 72], [48, 60, 64, 67, 72], [55, 58, 62, 67, 74], [57, 62, 65, 69, 74], [57, 61, 64, 69, 76], [50, 62, 66, 69, 78]], DRUM = SCORE.touch.drum.map(e => e[2]);
+  let band = null, playing = [], chord = 0, since = 0, last = -1, resting = false, dyn = 0;
+  const seats = () => { if (band) return; const g = S.gain(0, S.out()), f = S.filt('lowpass', 900, .3, g), t = S.gain(0, S.out()); band = { g: g.gain, f, tone: f.frequency, t, top: t.gain }; };
+  const chordOn = (t, soft) => { for (const p of playing) p.gain.setTargetAtTime(0, t, soft ? .22 : .07); S.through(band.f, () => { playing = [S.play('low', chord, soft ? 0 : .95, t, -.25), S.play('high', chord, soft ? 0 : .95, t, .22)]; }); S.through(band.t, () => { playing.push(S.play('top', chord, soft ? 0 : .8, t, -.1)); }); if (soft) playing.forEach((p, i) => p.gain.setTargetAtTime(i < 2 ? .95 : .8, t, .22)); since = t; };
+  me.rest = r => { if (r === resting) return; resting = r; S.rest(r); }; me.wake = () => { if (resting && !document.hidden) me.rest(false); };
+  me.pluck = (m, v, p = 0, wait = 0) => { if (!S.live()) return; const near = HARP.map((q, i) => [abs(q - m) + (i === last && abs(q - m) > 0 ? 1.5 : 0) + S.rnd(.3), i]).sort((a, b) => a[0] - b[0]), i = near[0][1]; last = i; S.play('harp', i, (.25 + .75 * v) * S.rnd(.92, 1.05), S.now() + wait, p, m - HARP[i] + S.rnd(-.03, .03), 0, 900 + 9000 * v); };
+  me.tune = () => { if (S.live()) S.play('tuning', 0, .55); };
+  me.beat = (k, v) => { if (!S.live()) return; seats(); chord = k % 8; const t = S.now(); chordOn(t, false); let j = 0; const b = BASS[chord] < 36 ? BASS[chord] + 12 : BASS[chord]; DRUM.forEach((q, i) => { if (abs(q - b) < abs(DRUM[j] - b)) j = i; }); S.play('drum', j, .50 * v, t, .3, b - DRUM[j]); INNER[chord].concat(INNER[chord][1] + 12).forEach((m, i) => me.pluck(m, .30 * v, -.5, i * .055)); };
+  me.set = (d, focus, glory) => { music.set({}); dyn = d; if (!S.live() || !band) return; const t = S.now(), q = pow(d, 1.5); S.to(band.g, .95 * q, d < .05 ? .10 : .12); S.to(band.tone, 700 + 11000 * d * d * (.7 + .5 * focus), .1); S.to(band.top, 1.1 * glory * q, .3); if (d > .03 && playing.length && t - since > 3.5) chordOn(t, true); };      // a long beat: they turn the bow
+  me.hush = () => { if (!S.live() || !band) return; S.to(band.g, 0, .07); S.to(band.top, 0, .10); };
+  return me;
+};

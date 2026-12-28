@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiver &amp; Sons, jellymongers (concept site)</title>
+<meta name="description" content="Proper moulded jellies for weddings, wakes and Wednesdays. A concept site for a fictional jelly maker.">
+<meta name="theme-color" content="#7cc4f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 18C3 8 5 4 10 3c5 1 7 5 8 15z' fill='%23e3123f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Modak-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><link rel="stylesheet" href="flat.css"></noscript>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="shop" id="top">
+  <div class="bar"><p class="tag">Jellymongers. <span>A concept site.</span></p><button type="button" class="sound" id="sound" aria-pressed="false">Sound on</button><a class="pad" href="#order">Order one</a></div>
+  <h1 class="jel" data-shelf="full" data-mix="1">Quiver <span>&amp; Sons</span></h1>
+  <p class="pitch tray">Whole moulded jellies for weddings, wakes and Wednesdays.</p>
+  <div class="stage" id="stage-top" tabindex="0" role="img" aria-label="A moulded jelly on a plate at a garden party. Press space or the arrow keys to give it a poke."></div>
+  <p class="poke" id="poke">Go on. <span>Poke it.</span></p>
+  <button type="button" class="pad shake" id="shake" hidden>Shake it</button>
+</header>
+
+<main>
+  <section class="claim" id="claim">
+    <p>We make jellies the size of hats, from fruit, sugar and nerve. They arrive whole, they stand up by themselves, and nobody has ever looked at one without touching it.</p>
+  </section>
+
+  <section class="scene order" id="order" aria-labelledby="h-order">
+    <h2 class="jel" id="h-order">Build yours</h2>
+    <div class="stage" id="stage-order"></div>
+    <div class="under">
+    <form id="form" class="tray" novalidate>
+      <fieldset class="moulds"><legend>Mould</legend>
+        <label><input type="radio" name="mould" value="duchess" checked><i data-mini="mould" data-key="duchess"></i><span>Duchess</span></label>
+        <label><input type="radio" name="mould" value="ring"><i data-mini="mould" data-key="ring"></i><span>Ring</span></label>
+        <label><input type="radio" name="mould" value="tower"><i data-mini="mould" data-key="tower"></i><span>Tower</span></label>
+        <label><input type="radio" name="mould" value="pudding"><i data-mini="mould" data-key="pudding"></i><span>Pudding</span></label>
+      </fieldset>
+      <fieldset class="tastes"><legend>Flavour</legend>
+        <label style="--c:#d80f3c"><input type="radio" name="taste" value="raspberry" checked><i data-mini="taste" data-key="raspberry"></i><span>Raspberry</span></label>
+        <label style="--c:#1b9e4b"><input type="radio" name="taste" value="lime"><i data-mini="taste" data-key="lime"></i><span>Lime</span></label>
+        <label style="--c:#ff7a00"><input type="radio" name="taste" value="orange"><i data-mini="taste" data-key="orange"></i><span>Orange</span></label>
+        <label style="--c:#5b1a8c"><input type="radio" name="taste" value="blackcurrant"><i data-mini="taste" data-key="blackcurrant"></i><span>Blackcurrant</span></label>
+      </fieldset>
+      <div class="set"><label class="lab" for="set">How firm?</label><div class="groove" data-mini="thumb"><input type="range" id="set" min="0" max="100" value="45"></div><div class="ends"><span>Barely</span><output id="setword" for="set">Proper wobble</output><span>Builder’s</span></div></div>
+      <div class="when"><label class="lab" for="when">For what?</label><input id="when" name="when" maxlength="36" autocomplete="off" placeholder="My sister’s wedding">
+        <div class="chips"><button type="button" class="pad">Wedding</button><button type="button" class="pad">Wake</button><button type="button" class="pad">Wednesday</button><button type="button" class="pad">Birthday</button></div></div>
+      <div class="sum"><p id="sum" aria-live="polite"></p><button class="pad big">Ask for this jelly</button><p id="said" role="status"></p><div class="share" id="share" hidden><button type="button" class="pad" id="copy">Copy a link to this jelly</button><input id="link" hidden readonly aria-label="A link to this jelly"></div></div>
+    </form>
+    </div>
+  </section>
+
+  <section class="scene facts" id="facts" aria-labelledby="h-facts">
+    <h2 class="jel" id="h-facts">Things people ask</h2>
+    <div class="stage" id="stage-facts"><p class="name" id="name-a" hidden>Gelatine</p><p class="name" id="name-b" hidden>Seaweed</p><p class="says" id="says" role="status"></p></div>
+    <div class="under asks">
+      <article class="tray" data-act="van"><h3>Will it survive the car?</h3><p>Yes. We bring it, in a van with very good suspension, and turn it out on your table.</p><button type="button" class="pad">Hit a pothole</button></article>
+      <article class="tray" data-act="sun"><h3>How long does it last?</h3><p>Four hours in a warm room. Rather less with children in it.</p><button type="button" class="pad">Back in the fridge</button></article>
+      <article class="tray" data-act="weed"><h3>Is there gelatine?</h3><p>Your choice. The seaweed set is a little firmer and just as silly.</p><button type="button" class="pad">Bang the table</button></article>
+      <article class="tray" data-act="boss"><h3>Can you make one shaped like my boss?</h3><p>We can carve a mould for almost anything. Allow three weeks, and a reason.</p><button type="button" class="pad">Ask for a rise</button></article>
+    </div>
+  </section>
+
+  <section class="scene last" id="last" aria-labelledby="h-last">
+    <h2 class="jel" id="h-last">Finish it</h2>
+    <div class="stage" id="stage-last"></div>
+    <div class="spoonful tray"><p id="bites">Everyone has gone home. There is a spoon.</p><button type="button" class="pad big" id="eat">Eat some</button> <a class="back" href="#order">Order one instead</a></div>
+    <footer class="tray">This is a concept site. Quiver &amp; Sons is a fictional firm, the jelly is not real, and the form sends nothing.</footer>
+  </section>
+</main>
+<script src="live.js"></script>
+<script src="body.js"></script>
+<script src="paint.js"></script>
+<script src="shade.js"></script>
+<script src="world.js"></script>
+<script src="ui.js"></script>
+<script src="sounds.js"></script>
+<script src="reel.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Kettle, a lighthouse with four rooms to let (concept site)</title>
+<meta name="description" content="Four rooms to let in a lighthouse nine miles out. Bad weather costs extra. A concept site for an invented business.">
+<meta name="theme-color" content="#0a1516">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' fill='%230d2022'/%3E%3Cpath d='M0 3l8 3v2L0 9zM20 3l-8 3v2l8 1z' fill='%23ffd76b'/%3E%3Cpath d='M8 5h4v4H8zM7.4 10h5.2l1.4 10H6z' fill='%23fff1cf'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/SuezOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="name" href="#top">The Kettle</a>
+  <span class="what">A concept site</span>
+  <button class="ear" id="ear" aria-pressed="false">Listen</button>
+  <a class="ask-link" href="#ask">Ask for a night</a>
+</header>
+
+<main>
+  <section class="hero" id="top" data-stop="hero">
+    <div class="low lee">
+      <h1 data-cast>Four rooms to let. Bad weather costs extra.</h1>
+      <p>A lighthouse on a rock, nine miles out. The lamp still turns, and there is always a kettle on.</p>
+      <div class="row"><a class="plate" href="#weather">Choose your weather</a><span class="hint" id="hint">Drag to turn the lamp</span></div>
+    </div>
+  </section>
+
+  <section class="weather" id="weather" data-stop="weather" aria-labelledby="h-w">
+    <div class="low lee">
+      <h2 id="h-w" data-cast>You pay for the weather you get</h2>
+      <div class="glass" id="glass">
+        <svg viewBox="0 0 340 186" aria-hidden="true"><g id="ticks"></g><path id="needle" d="M170 170L170 34" /></svg>
+        <input type="range" id="storm" min="0" max="100" value="92" step="1" aria-label="The weather, from calm to storm" aria-describedby="feel">
+        <p class="cost"><span>from</span><b id="price">£250</b><span>a night</span><span id="force">Storm, force 10</span></p>
+      </div>
+      <p class="feel" id="feel" aria-live="polite"></p>
+      <p class="rule">We read the barometer at noon. If your storm comes out calm, you pay for calm.</p>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-label="The four rooms">
+    <article data-stop="room" data-room="3" id="green">
+      <div class="low lee">
+        <h2 data-cast>Green Water</h2>
+        <p class="aside" data-aside="3" role="status"></p>
+        <p class="desc">The lowest room. On a storm night the window goes under, and the light in here turns green. There is a bath beneath it.</p>
+        <p class="facts"><b data-cost="3">£390</b> <span>sleeps two</span> <a class="want" href="#ask" data-ask="3">Ask for it</a><i class="br"></i> <button class="switch" data-win="3" aria-pressed="true">Put the lamp out</button> <button class="switch" data-do="3">Watch the window</button></p>
+      </div>
+    </article>
+    <article data-stop="room" data-room="2" id="galley">
+      <div class="low lee">
+        <h2 data-cast>The Galley</h2>
+        <p class="aside" data-aside="2" role="status"></p>
+        <p class="desc">A stove, a table, a box bed and the kettle the place is named after. Or the rock is. Nobody agrees.</p>
+        <p class="facts"><b data-cost="2">£390</b> <span>sleeps two, and the cat</span> <a class="want" href="#ask" data-ask="2">Ask for it</a><i class="br"></i> <button class="switch" data-win="2" aria-pressed="true">Put the lamp out</button> <button class="switch" data-do="2">Put the kettle on</button></p>
+      </div>
+    </article>
+    <article data-stop="room" data-room="1" id="bunks">
+      <div class="low lee">
+        <h2 data-cast>The Bent Bunks</h2>
+        <p class="aside" data-aside="1" role="status"></p>
+        <p class="desc">The beds are curved, because the wall is. You get used to it by about two in the morning.</p>
+        <p class="facts"><b data-cost="1">£390</b> <span>sleeps four, two on top</span> <a class="want" href="#ask" data-ask="1">Ask for it</a><i class="br"></i> <button class="switch" data-win="1" aria-pressed="true">Put the lamp out</button> <button class="switch" data-do="1">Rock the boat</button></p>
+      </div>
+    </article>
+    <article data-stop="room" data-room="0" id="stranger">
+      <div class="low lee">
+        <h2 data-cast>The Stranger’s Room</h2>
+        <p class="aside" data-aside="0" role="status"></p>
+        <p class="desc">Rock lighthouses kept a bed for whoever the sea brought in. It is right under the lamp, and you can hear it turning.</p>
+        <p class="facts"><b data-cost="0">£390</b> <span>sleeps two</span> <a class="want" href="#ask" data-ask="0">Ask for it</a><i class="br"></i> <button class="switch" data-win="0" aria-pressed="true">Put the lamp out</button> <button class="switch" data-do="0">Use the telescope</button></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="watch" id="watch" data-stop="watch" aria-labelledby="h-t">
+    <div class="low lee">
+      <h2 id="h-t" data-cast>Take the watch</h2>
+      <p class="found" id="found" aria-live="polite">One guest a night may turn the lamp. Swing it round and see what is out there.</p>
+      <div class="things" id="things" role="group" aria-label="Point the lamp at"></div>
+    </div>
+  </section>
+
+  <section class="ask" id="ask" data-stop="ask" aria-labelledby="h-a">
+    <div class="low lee">
+      <h2 id="h-a" data-cast>Nobody can book a storm</h2>
+      <p id="said" role="status"></p>
+      <p>So tell us how to reach you. When the barometer drops we ring, and you have a day to get to the quay before the boat stops running.</p>
+      <form id="form" novalidate>
+        <label>Your name<input name="name" id="name" autocomplete="name" maxlength="24"></label>
+        <label>Phone or email, if this were real<input name="reach" id="reach" autocomplete="email" maxlength="60"></label>
+        <label>Room<select name="room" id="room"><option value="3">Green Water</option><option value="2">The Galley</option><option value="1">The Bent Bunks</option><option value="0">The Stranger’s Room</option></select></label>
+        <label>Ring me for<select name="want" id="want"><option value="1">A storm</option><option value=".62">A gale</option><option value=".3">A breeze</option><option value="0">Flat calm</option></select></label>
+        <button class="plate" id="ring">Ring me when it turns</button>
+      </form>
+    </div>
+    <p class="spell" id="spell" aria-hidden="true"></p>
+  </section>
+
+  <section class="send" id="send" data-stop="send" aria-labelledby="h-s">
+    <div class="low lee">
+      <h2 id="h-s" data-cast>Send somebody a light</h2>
+      <p>Write a few words. They get a link that opens on a black sea with one far lamp in it, spelling them out.</p>
+      <form id="lightform" novalidate>
+        <label>Your words<input name="words" id="words" maxlength="28" autocomplete="off" placeholder="Come home for supper"></label>
+        <button class="plate" id="mklight">Make the link</button>
+      </form>
+      <p id="linksaid" role="status"></p>
+    </div>
+  </section>
+</main>
+<div class="letter" id="letter" hidden>
+  <p class="from">Somebody has sent you a light.</p>
+  <p class="spell" id="spell2"></p>
+  <p class="sr" id="lettersay" role="status"></p>
+  <div class="row"><button class="plate" id="closer">Go closer</button><button class="switch" id="again">Watch it again</button></div>
+</div>
+<footer class="lee">The Kettle is an invented lighthouse and this is a concept site. The form sends nothing, and nobody will ring.</footer>
+<script src="live.js"></script>
+<script src="shade.js"></script>
+<script src="rooms.js"></script>
+<script src="world.js"></script>
+<script src="sound.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

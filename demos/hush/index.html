@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hush, a family of firework makers (concept site)</title>
+<meta name="description" content="Firework shows for weddings, harbours and village nights. Draw your own with a finger. A concept site for an invented family firm.">
+<meta name="theme-color" content="#0b1026">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1026'/%3E%3Cg stroke='%23ffb84d' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 12V5M20 14l5-5M20 18h7M12 14L7 9M12 18H5M18 21l3 6M14 21l-3 6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Laila-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>#night{opacity:1;background:#0b1026 url(still.webp) center bottom/cover}</style></noscript>
+</head>
+<body>
+<canvas id="night" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#harbour"><b>Hush</b><span>Fireworks. A concept site.</span></a>
+  <button id="sound" class="quietbtn" aria-pressed="false">Play sound</button>
+  <a class="tube small" href="#draw" aria-label="Draw a show">Draw<i>&nbsp;a show</i></a>
+</header>
+
+<main>
+<section id="harbour" data-scene="harbour">
+  <div class="words" data-shade=".78">
+    <h1 data-fire="gold">Loud evenings from a quiet family</h1>
+    <p>We are the Hushes. We design and fire firework shows for weddings, harbours and village nights.</p>
+    <div class="row"><a class="tube" href="#draw">Draw your own show</a></div>
+    <p class="hint" id="hint">Touch the sky. Hold for a bigger one.</p>
+  </div>
+</section>
+
+<section id="family" data-scene="family">
+  <div class="stage" id="turn" tabindex="0" role="application" aria-label="A firework, stopped in the air. Left and right arrows walk round it, up and down arrows move time."></div>
+  <div class="words" data-shade=".6">
+    <h2 data-fire="amber">Meet the family</h2>
+    <p>Nobody in this family can hold still for a photograph, so we have stopped them. Drag to walk round.</p>
+    <fieldset class="kin" id="kin"><legend class="off">Choose a relative</legend></fieldset>
+    <p class="say" id="kinsay" aria-live="polite"></p>
+    <div class="time"><label for="age">Their four seconds</label><input type="range" id="age" min="0" max="1000" value="400"><button class="quietbtn" id="letgo">Let go</button></div>
+  </div>
+</section>
+
+<section id="faces" data-scene="faces">
+  <div class="stage" id="crowd" tabindex="0" role="application" aria-label="A crowd looking up. Arrow keys move the firework above them, Enter sets one off."></div>
+  <div class="words" data-shade=".95">
+    <h2 data-fire="rose">We never watch the sky</h2>
+    <p>On the night we stand with our backs to it and watch you. That is how we know when to fire the next one, and when to wait.</p>
+    <p class="hint">Move across them: you are the firework. Tap, and you burst.</p>
+    <p class="say" id="facesay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="draw" data-scene="draw">
+  <div class="words top" data-shade=".5">
+    <h2 data-fire="sea">Draw your night</h2>
+    <p id="drawsay" aria-live="polite">Touch the sky. Every touch is written down, with its moment. Drag to fire a run of them.</p>
+  </div>
+  <div class="paper" id="paper" tabindex="0" role="application" aria-label="The sky, for drawing a show. Arrow keys move the aim, Enter fires."><i id="aim" hidden></i></div>
+  <div class="desk" data-shade=".72">
+    <fieldset class="kin" id="who"><legend class="off">Who goes up next</legend></fieldset>
+    <div class="scorebox"><canvas id="score" tabindex="0" role="slider" aria-label="Time in your show" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></canvas></div>
+    <div class="row tools"><button class="tube" id="play">Play it</button><button class="quietbtn" id="undo">Undo</button><button class="quietbtn" id="clear">Clear</button><button class="quietbtn" id="write">Write one<i>&nbsp;for me</i></button></div>
+    <fieldset class="where" id="where"><legend>Where is it?</legend>
+      <label><input type="radio" name="place" value="harbour" checked><span>Harbour</span></label>
+      <label><input type="radio" name="place" value="wedding"><span>Wedding</span></label>
+      <label><input type="radio" name="place" value="village"><span>Village night</span></label></fieldset>
+    <p class="say" id="cost" aria-live="polite"></p>
+    <div class="row"><a class="tube" href="#order">Ask for this show</a></div>
+  </div>
+</section>
+
+<section id="order" data-scene="order">
+  <div class="stage" id="raft"></div>
+  <form class="words" id="form" data-shade=".72" novalidate>
+    <h2 data-fire="blue">Tell us the night</h2>
+    <label class="f"><span>Who is it for? We will write it in fire.</span><input id="for" name="for" type="text" maxlength="18" autocomplete="off" placeholder="Anna and Tom"></label>
+    <label class="f"><span>Which night?</span><input id="date" name="date" type="date"></label>
+    <p class="say" id="moonsay" aria-live="polite"></p>
+    <label class="f"><span>Your email</span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="tube blue" id="light">Light the fuse</button></div>
+    <p class="fine">A concept site: this form sends nothing and nobody will ring.</p>
+  </form>
+  <div class="words" id="sent" data-shade=".95" hidden>
+    <p class="big" id="sentsay" tabindex="-1"></p>
+    <div class="row"><button class="tube" id="again">Fire it again</button><button class="quietbtn" id="copy">Copy a link to this show</button><button class="quietbtn" id="change">Change the night</button></div>
+    <p class="say" id="copysay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="quiet" data-scene="quiet">
+  <div class="words" data-shade=".45">
+    <h2 data-fire="silver">And then the quiet</h2>
+    <p>After the last one, nobody speaks for about nine seconds. We plan that as well, and we do not charge for it.</p>
+    <p class="hint" id="quietsay" aria-live="polite">Touch nothing for a moment.</p>
+  </div>
+  <footer><p data-shade=".8">Hush is an invented family and this is a concept site. The prices are made up, the moon and the hour of darkness are not. The form sends nothing.</p></footer>
+</section>
+</main>
+<div id="names" aria-hidden="true"></div>
+<script src="live.js"></script><script src="family.js"></script><script src="letters.js"></script><script src="place.js"></script><script src="sky.js"></script><script src="crowd.js"></script><script src="sndmap.js"></script><script src="sound.js"></script><script src="almanac.js"></script><script src="page.js"></script>
+</body>
+</html>

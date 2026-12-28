@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-drink="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Standing Wave, listening bar (concept site)</title>
+<meta name="description" content="A small bar where every cocktail comes with its own record. A concept site for a fictional bar.">
+<meta name="theme-color" content="#0d6b45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%230d6b45'/%3E%3Ccircle cx='10' cy='10' r='6' fill='%23e3e04a'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%230d6b45'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/DelaGothicOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><link rel="stylesheet" href="flat.css"></noscript>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="sleeve" id="top">
+  <p class="brand ink">Standing Wave</p>
+  <p class="tag">Listening bar.<br> A concept site.<br> <a href="#seat">Take a seat</a></p>
+  <div class="stage" id="st-top" tabindex="0" role="img" aria-label="A drink seen from above, standing on a turning record. Press space or the arrow keys to disturb it."><div class="slot"></div></div>
+  <div class="pitch">
+    <h1>Every drink comes with its record.</h1>
+    <button type="button" class="play block" id="play" aria-pressed="false"><span id="playword">Play Green Room</span></button>
+    <p class="how" id="how">Then run a finger round the rim, or hold the record still.</p>
+  </div>
+</header>
+
+<main>
+  <section class="what" id="what">
+    <div class="stage" id="st-what"><div class="slot"></div></div>
+    <p id="words">Eighteen seats, two very large speakers and no conversation louder than the horns. We choose the record first, then mix until the drink sounds right.</p>
+  </section>
+
+  <section class="scene menu" id="menu" aria-labelledby="h-menu">
+    <div class="stage" id="st-menu"><div class="slot"></div></div>
+    <div class="under" role="radiogroup" aria-labelledby="h-menu">
+      <h2 class="ink" id="h-menu">Tonight’s four</h2>
+      <label class="row" data-k="green"><input type="radio" name="drink" value="green" checked><b class="ink">Green Room</b><span>Gin, green herb liqueur, cucumber, sea salt</span><i>Slow bossa, vibraphone, somebody brushing a snare</i><em class="block" aria-hidden="true"></em></label>
+      <label class="row" data-k="red"><input type="radio" name="drink" value="red"><b class="ink">Red Line</b><span>Bitter orange, vermouth, blood orange, soda</span><i>Straight eighths and a bass that will not stop</i><em class="block" aria-hidden="true"></em></label>
+      <label class="row" data-k="amber"><input type="radio" name="drink" value="amber"><b class="ink">Last Waltz Home</b><span>Whisky, burnt honey, one big piece of ice</span><i>Three-four time, electric piano, closing hour</i><em class="block" aria-hidden="true"></em></label>
+      <label class="row" data-k="blue"><input type="radio" name="drink" value="blue"><b class="ink">Night Boat</b><span>Rum, violet, lime, a black cherry</span><i>Long low chords, bells a long way off</i><em class="block" aria-hidden="true"></em></label>
+    </div>
+    <nav class="four" aria-label="Tonight’s four, at a glance"><button type="button" data-drink="green">Green Room</button><button type="button" data-drink="red">Red Line</button><button type="button" data-drink="amber" aria-label="Last Waltz Home">Last Waltz</button><button type="button" data-drink="blue">Night Boat</button></nav>
+  </section>
+
+  <section class="scene rules flip" id="rules" aria-labelledby="h-rules">
+    <div class="stage" id="st-rules"><div class="slot"></div><p class="says" id="says" role="status"></p></div>
+    <div class="under">
+      <h2 class="ink" id="h-rules">How a side goes</h2>
+      <ol>
+        <li data-act="sit"><b class="ink">Sit.</b><span>We seat everyone at once, a few minutes before the needle drops.</span></li>
+        <li data-act="sip"><b class="ink">Sip.</b><span>The first drink is poured with the first track. The low notes shake it. That is meant to happen.</span></li>
+        <li data-act="quiet"><b class="ink">Stay quiet.</b><span>Until the side ends. Then talk as much as you like while we turn it over.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scene seat" id="seat" aria-labelledby="h-seat">
+    <div class="stage" id="st-seat"><div class="slot"></div></div>
+    <div class="under">
+      <h2 class="ink" id="h-seat">Take a seat</h2>
+      <form id="form" novalidate>
+        <div id="ask">
+        <p class="hint">Tap the stools you want, up to six.</p>
+        <fieldset><legend>Which side?</legend>
+          <div class="sides">
+            <label><input type="radio" name="side" value="7.00" checked><span>7.00</span></label><label><input type="radio" name="side" value="8.15"><span>8.15</span></label><label><input type="radio" name="side" value="9.30"><span>9.30</span></label><label><input type="radio" name="side" value="10.45"><span>10.45</span></label>
+          </div></fieldset>
+        <div class="many"><span id="l-many">Seats</span><button type="button" class="block" id="less" aria-label="One seat fewer">–</button><output id="many" aria-labelledby="l-many">2</output><button type="button" class="block" id="more" aria-label="One seat more">+</button></div>
+        <label class="line">Name<input name="name" id="name" autocomplete="name" maxlength="18"></label>
+        <p class="first">First drink: <strong id="first">Green Room</strong></p>
+        <button class="go block">Hold <span id="hold">2 seats at 7.00</span></button>
+        </div>
+        <p id="said" role="status"></p>
+        <div class="pressed" id="pressed" hidden><button type="button" class="block" id="mine">Play it</button><button type="button" class="block" id="copy">Copy a link to it</button><input id="link" hidden readonly aria-label="A link to this record"><button type="button" class="plain" id="again">Change the booking</button></div>
+      </form>
+      <footer>This is a concept site. Standing Wave is a fictional bar with no address, the music is made by this page as it plays, and the form sends nothing.</footer>
+    </div>
+  </section>
+</main>
+<button type="button" class="mini block" id="mini" hidden aria-label="Stop the music"></button>
+<script src="live.js"></script>
+<script src="sounds.js"></script>
+<script src="reel.js"></script>
+<script src="band.js"></script>
+<script src="disc.js"></script>
+<script src="bar.js"></script>
+</body>
+</html>

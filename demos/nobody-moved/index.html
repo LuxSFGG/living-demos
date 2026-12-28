@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nobody Moved</title>
+<meta name="description" content="A chessboard in the evening sun. The pieces stand still. Watch their shadows, then tap one.">
+<meta name="theme-color" content="#1a1016">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<canvas id="stage" tabindex="0" role="application" aria-label="A chessboard in low evening sun. The pieces stand still, but their shadows are alive: a horseman, a king, a queen who is a dragon, and small soldiers. Tap a piece and its shadow acts, tap the board and the horseman rides there, drag to move the sun, hold to let it sink. Space wakes the next one, Enter starts the story again, arrow keys move the sun."></canvas>
+<header><h1>Nobody Moved</h1></header>
+<p id="hint" aria-live="polite"></p>
+<a class="back" href="../../index.html#demos" aria-label="Back to all the sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<nav>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M5 9.7h3L12 6.5v11l-4-3.2H5z"/><path class="on" d="M15 9.4a3.8 3.8 0 0 1 0 5.2M17.4 7.2a7 7 0 0 1 0 9.6"/><path class="off" d="m15.3 9.8 4.4 4.4m0-4.4-4.4 4.4"/></svg></button>
+</nav>
+<script src="live.js"></script><script src="solids.js"></script><script src="folk.js"></script><script src="room.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</html>

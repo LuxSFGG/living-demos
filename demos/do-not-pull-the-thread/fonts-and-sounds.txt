@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: The tune hangs on the thread: every bit of wool that runs out plays its next note, pushed back it plays backwards. Harp, psaltery, strumstick, thumb piano, bassoon, clarinet and hand drums are recordings (VCSL and VSCO 2 CE, CC0), played and mixed by the synth Walzer. Walzer is used under the MIT License, see sound-notice.txt.

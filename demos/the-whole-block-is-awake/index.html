@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Whole Block Is Awake</title>
+<meta name="description" content="A leafy courtyard on a summer night. The residents around it are playing you a film with their light switches. Draw on the walls, or knock on any window and see who comes.">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="A leafy courtyard with a pond on a summer night, windows on three sides. A horse made of lit windows gallops around it. Arrow keys choose a window, Enter knocks on it, Escape steps back."></canvas>
+<h1 class="away">The Whole Block Is Awake</h1>
+<p id="say" class="quiet" role="status"></p>
+<a class="all" href="../../index.html#demos" aria-label="Back to all the sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+<div id="bar"><button id="back" type="button" hidden>Step back</button><button id="snd" type="button" aria-pressed="false">Sound off</button></div>
+<noscript><p id="say">The residents need JavaScript to find their light switches.</p></noscript>
+<script src="live.js"></script><script src="world.js"></script><script src="film.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</body>
+</html>

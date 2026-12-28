@@ -1,0 +1,23 @@
+@font-face{font-family:Afacad;src:url(fonts/AfacadFlux.woff2);font-weight:200 700;font-display:swap}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#6f9aa6 url(still.webp) center/cover no-repeat;font:500 1.0625rem/1.3 Afacad,system-ui,sans-serif;color:#1d1517;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+@media (min-aspect-ratio:1/1){body{background-image:url(still-wide.webp)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom;outline:0;cursor:grab;opacity:0}
+canvas:active{cursor:grabbing}
+body.on canvas{opacity:1}
+body.still canvas,body.still #hint,body.still nav{display:none}
+header,nav,#hint,.back{z-index:1}
+header{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));pointer-events:none}
+h1{font-size:1.25rem;font-weight:700}
+header p{min-height:1.4em;font-weight:600}
+#hint{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 132px);font-size:1.5rem;font-weight:600;text-align:center;color:#fff;text-shadow:0 0 3px #123c,0 1px 12px #0f2f3ccc;pointer-events:none;transition:opacity .9s}
+#hint.gone{opacity:0}
+nav{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));display:flex}
+nav button,.back{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(closest-side,#fff7 60%,#fff0);color:#1d1517;cursor:pointer}
+.back{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top))}
+nav svg,.back svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+button:focus-visible,.back:focus-visible{outline:3px solid #8e0713;outline-offset:-4px}
+canvas:focus-visible{box-shadow:inset 0 0 0 3px #8e0713}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom) + 6rem);background:linear-gradient(#fff0,#fff4 60%,#fff8);pointer-events:none}

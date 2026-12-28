@@ -1,0 +1,2 @@
+Font: Afacad Flux, SIL Open Font License (fonts/OFL-afacadflux.txt).
+Sounds: A small lounge tune of our own, played by the synth Walzer with its own bass and pad and with recorded electric piano, flute, vibraphone, bells and drums (VCSL, CC0); cloth, clockwork and latches are designed in the same synth. Walzer is used under the MIT License, see sound-notice.txt.

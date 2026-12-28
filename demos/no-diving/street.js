@@ -1,0 +1,57 @@
+/* street.js - the street that is built (boxes) and the signs that stay where they are (tubes). q: 0 = tall window, 1 = wide window */
+const Street = (() => {
+  'use strict';
+  const { C, mix, curve, ring } = Tubes, { sin, cos, PI, max, min, abs } = Math;
+  function plan(q) { // where everybody lives
+    const w = q > .5; return w ? { wide: 1, D: [-6.3, 5.62, 1.35], F: [-10.35, 2.95, .95], G: [1.35, 3.62, .95], K: [5.55, 6.42, 1.0], S: [10.42, 3.55, .95], gap: [-8.1, -1.1] } : { wide: 0, D: [-3.75, 9.0, 1.35], F: [-1.55, 2.55, .75], G: [2.75, 3.55, .95], K: [3.0, 10.5, 1.0], S: [2.35, 6.35, .95], gap: [-6.2, -.35] };
+  }
+  function build(p) {
+    const B = [], T = [], seed = () => (B.length * .6180339) % 1 * 40;
+    const box = (x0, x1, y0, y1, z0, z1, m, c = 0, on = 0, rot = 0, sh = 0, sd = seed()) => B.push((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, abs(x1 - x0) / 2, abs(y1 - y0) / 2, abs(z1 - z0) / 2, m, c, sd, on, rot, sh);
+    const pen = (x, y, z, s = 1, g = 1) => (pts, col, w, closed, b = 1) => { const n = pts.length / 2; for (let i = 0; i < (closed ? n : n - 1); i++) { const j = (i + 1) % n, c = typeof col === 'number' ? col : col[i], e = (typeof b === 'number' ? b : min(b[i], b[j])) * g; if (e < .01) continue; T.push(x + pts[i * 2] * s, y + pts[i * 2 + 1] * s, z, w * s, x + pts[j * 2] * s, y + pts[j * 2 + 1] * s, z, e, ...Tubes.RGB[c]); } };
+    const rr = (w, h, r) => { const o = []; for (const [cx, cy, a] of [[w - r, h - r, 0], [r - w, h - r, 1], [r - w, r - h, 2], [w - r, r - h, 3]]) for (let i = 0; i <= 5; i++) { const t = (a + i / 5) * PI / 2; o.push(cx + cos(t) * r, cy + sin(t) * r); } return o; };
+    const { D, F, G, K, S } = p, holes = [[F, 1.6, 2.6, 1.6], [G, 2.2, 1.0, 0], [K, 2.3, 2.6, -.4], [S, 3.0, 1.5, 0]], free = (x, y) => holes.every(([o, w, h, dy]) => abs(x - o[0]) > w + .6 || abs(y - o[1] - dy) > h + .7);
+    const win = (x, y, w, h, on) => { box(x - w, x + w, y - h, y + h, -.10, .015, 2, 0, on); box(x - w - .12, x + w + .12, y + h, y + h + .16, -.1, .10, 1, 3); box(x - w - .14, x + w + .14, y - h - .11, y - h, -.1, .17, 1, 3); for (const s of [-1, 1]) box(x + s * w - .035, x + s * w + .035, y - h, y + h, -.1, .05, 1, 3); box(x - w, x + w, y - .03, y + .03, -.1, .045, 1, 3); };
+    const house = (x0, x1, h, m, c, f0, step) => { box(x0, x1, 0, h, -7, 0, m, c); box(x0 - .1, x1 + .1, h, h + .35, -7, .32, 1, 3); box(x0 - .05, x1 + .05, h - .35, h - .22, -.2, .14, 1, 3); box(x0, x1, 3.05 - .12, 3.05, -.1, .14, 1, 3); let k = 0; for (let y = f0; y < h - 1.1; y += 2.75) for (let x = x0 + 1.15; x < x1 - .8; x += step) { k++; if (free(x, y)) win(x, y, .48, .78, [1, 0, .75, 0, 0, .9, 0, .55, 0, 0, .8][(k * 7 + (x0 * 3 | 0) + 22) % 11]); } };
+    // far away
+    for (let i = 0; i < 26; i++) { const x = -42 + i * 3.4 + sin(i * 7.7) * 1.4, z = -26 - (i * 37 % 23), h = 5 + (i * 53 % 17) * .62 + (i % 5 === 0 ? 5 : 0); box(x - 2, x + 2, 0, h, z - 3, z, 8); if (i % 4 === 0) box(x - .06, x + .06, h, h + 2.6, z, z + .1, 8); }
+    const [g0, g1] = p.gap; house(-24, g0, 12.8, 0, 0, 5.0, 1.9); house(g1, p.wide ? 8.0 : 9, 15.5, 0, 7, 5.1, 1.95); house(p.wide ? 8.05 : 9.05, 26, 11.2, 1, 1, 5.6, 2.0);
+    // the motel at the back of the gap: two floors of doors, each with its lamp
+    { const z = -7.5, a = g0 - 1.5, b = g1 + 1.5; box(a, b, 0, 5.6, z - 4, z, 1, 1); box(a, b, 5.6, 5.8, z - 4, z + 1.7, 1, 3); box(a, b, 2.72, 2.9, z, z + 1.5, 1, 3); for (let x = a; x < b; x += .22) box(x, x + .03, 2.9, 3.75, z + 1.44, z + 1.47, 3, 4); box(a, b, 3.75, 3.80, z + 1.42, z + 1.49, 3, 4); let i = 0; for (let x = a + .7; x < b - .5; x += 1.9) for (const y of [0, 2.9]) { box(x, x + .72, y, y + 1.95, z, z + .06, 1, i % 3 ? 5 : 2); win(x + 1.27, y + 1.3, .34, .5, i % 3 === 0 ? .9 : i % 4 === 1 ? .6 : 0); B[B.length - 60 + 2] = B[B.length - 60 + 2]; box(x + .28, x + .44, y + 2.1, y + 2.24, z, z + .12, 9, 3, 4); i++; } for (let k = B.length / 12 - 1; k >= 0; k--) { const o = k * 12; if (B[o + 6] === 2 && B[o + 0] > a && B[o] < b && abs(B[o + 2] + .0425) < .1 && B[o + 3] < .35) for (let j = 0; j < 6; j++) B[o + j * 12 + 2] += z; } }
+    // ---- the diving lady's sign: two posts, a panel with letters, a board, a ladder, an arrow that points at the road
+    { const [x, y, z] = D; for (const s of [-.62, .30]) box(x + s - .07, x + s + .07, 0, y + (s < 0 ? 1.0 : .0), z - .30, z - .16, 3, 4); box(x - .82, x + .50, 2.15, y - .62, z - .40, z - .10, 3, 2); box(x - .87, x + .55, y - .62, y - .54, z - .45, z - .05, 3, 3); box(x - .87, x + .55, 2.07, 2.15, z - .45, z - .05, 3, 3);
+      box(x - 1.0, x + 2.35, y - .075, y - .02, z - .28, z + .30, 3, 3); box(x - .72, x + .42, y - .54, y - .075, z - .2, z + .2, 3, 4);
+      const L = { M: [[-.5, -.5, -.5, .5, 0, -.1, .5, .5, .5, -.5]], O: [ring(0, 0, .46, 16, .5)], T: [[-.5, .5, .5, .5], [0, .5, 0, -.5]], E: [[.45, .5, -.42, .5, -.42, -.5, .45, -.5], [-.42, 0, .3, 0]], L: [[-.42, .5, -.42, -.5, .45, -.5]] }, n = 5, h = (y - .62 - 2.3) / n; p.words = [T.length / 11]; 'MOTEL'.split('').forEach((c, i) => { for (const l of L[c]) { const s = l.map((v, k) => k % 2 ? v * h * .72 : v * .82); pen(x - .16, y - .70 - h * (i + .5), z - .02)(s, C.orange, .036, c === 'O', 1); } }); p.words.push(T.length / 11);
+      pen(x - .16, (y - .62 + 2.15) / 2, z - .04)(rr(.62, (y - .62 - 2.15) / 2 - .05, .16), C.cyan, .024, true, .8);
+      const bd = pen(x, y, z + .32); bd([-1.0, -.05, 2.36, -.05], C.cyan, .036, false, 1); bd([-.7, -.16, 2.0, -.13], C.blue, .03, false, 1); pen(x, y, z - .1)(curve([[-1.0, 0], [-1.0, .85], [-.85, .98], [.1, .98], [.25, .85], [.25, 0]], 20), C.white, .024, false, .55);
+      // ladder
+      const la = pen(x - 1.12, 0, z + .10); la([-.20, .05, -.20, y + .7], C.white, .024, false, .6); la([.20, .05, .20, y + .7], C.white, .024, false, .6); for (let k = .35; k < y; k += .42) la([-.2, k, .2, k], C.cyan, .022, false, .75);
+      // arrow
+      const ar = pen(x, y, z + .02); ar(curve([[.62, -.45], [1.25, -.62], [1.55, -1.5], [1.42, -2.35]], 14), C.yellow, .042, false, 1); ar(curve([[.62, -.75], [1.02, -.86], [1.24, -1.5], [1.14, -2.35]], 14), C.yellow, .042, false, 1); ar([1.42, -2.35, 1.66, -2.32, 1.22, -3.0, .88, -2.38, 1.14, -2.35], C.yellow, .042, false, 1);
+      // not allowed, by the way
+      const nx = x + .02, ny = 1.28; box(nx - .74, nx + .42, ny - .62, ny + .62, z - .2, z - .1, 3, 3); const no = pen(nx - .16, ny, z - .04); no(ring(0, 0, .50, 26), C.red, .036, true, 1); no([-.36, .35, .36, -.35], C.red, .036, false, 1); no(curve([[-.26, .02], [-.05, .18], [.06, .06], [.20, -.18]], 8), C.white, .026, false, .85); no(ring(.17, .02, .06, 8), C.white, .022, true, .85); no(curve([[-.30, -.27], [-.18, -.22], [-.06, -.28], [.06, -.22], [.18, -.28], [.28, -.23]], 12), C.cyan, .022, false, .9);
+    }
+    // ---- flamingo: a panel with a sun and two palm leaves
+    { const [x, y, z] = F; box(x - 1.35, x + 1.45, y - .25, y + 3.55, z - .5, z - .32, 3, 4); if (!p.wide) for (const s of [-.9, 1.0]) box(x + s - .06, x + s + .06, 0, y, z - .45, z - .33, 3, 4); else for (const yy of [.4, 2.9]) box(x - .05, x + .1, y + yy, y + yy + .08, 0, z - .4, 3, 4);
+      const o = pen(x + .05, y + 1.65, z - .27); o(rr(1.32, 1.82, .5), C.green, .034, true, 1); o(rr(1.22, 1.72, .44), C.green, .022, true, .5); o(curve([[-1.0, -1.42], [-.5, -1.34], [0, -1.42], [.5, -1.34], [1.0, -1.42]], 16), C.cyan, .028, false, .9); }
+    // ---- the hot dog stand: panel, steam, a shop with an awning
+    { const [x, y, z] = G; box(x - 1.95, x + 2.15, y - .72, y + .80, z - .5, z - .34, 3, 4); for (const s of [-1.2, 1.3]) box(x + s - .05, x + s + .05, y - .1, y + .05, 0, z - .4, 3, 4); const o = pen(x + .1, y + .04, z - .30); o(rr(1.95, .66, .3), C.yellow, .026, true, .8); for (let i = 0; i < 3; i++) o(curve([[-.8 + i * .6, .82], [-.70 + i * .6, .98], [-.88 + i * .6, 1.14], [-.76 + i * .6, 1.32]], 8), C.white, .024, false, .7);
+      const y1 = min(2.62, y - .95); box(x - 2.0, x + 1.0, .75, y1 - .15, -.1, .02, 6, 0, 1.0); box(x - 2.05, x + 1.05, 0, .75, -.1, .12, 7, 2); box(x + 1.18, x + 2.05, 0, y1 - .2, -.1, .03, 6, 0, .85); box(x + 1.55, x + 1.6, 0, y1 - .2, 0, .08, 3, 4); for (const xx of [-2.05, 1.02, 2.05]) box(x + xx - .06, x + xx + .06, 0, y1, -.05, .12, 3, 5); box(x - 2.15, x + 2.2, y1 - .28, y1, .05, 1.15, 5, 5, 0, 0, .42); }
+    // ---- the cowboy's roof: a marquee with a star and bulbs
+    { const [x, y0, z] = K, y = y0 - 1.98; box(x - 1.95, x + 1.95, y - 1.05, y - .02, z - .75, z - .15, 3, 5); box(x - 2.05, x + 2.05, y - .02, y + .06, z - .85, z + .35, 3, 3); box(x - 2.05, x + 2.05, y - 1.13, y - 1.05, z - .85, z - .05, 3, 3); for (const s of [-1.5, 1.5]) box(x + s - .05, x + s + .05, y - .9, y - .75, -.1, z - .6, 3, 4);
+      const o = pen(x, y - .54, z - .09), st = []; for (let i = 0; i < 10; i++) { const a = PI / 2 + i * PI / 5, r = i % 2 ? .16 : .38; st.push(cos(a) * r, sin(a) * r); } o(st, C.yellow, .032, true, 1); for (const s of [-1, 1]) { o(curve([[.55 * s, 0], [.9 * s, .22], [1.2 * s, -.18], [1.6 * s, .10]], 14), C.red, .036, false, 1); o(curve([[.55 * s, -.16], [.9 * s, .06], [1.2 * s, -.34], [1.6 * s, -.06]], 14), C.orange, .03, false, .8); }
+      p.bulbs = []; for (let i = 0; i <= 18; i++) p.bulbs.push([x - 1.92 + i * .2133, y - .98, z - .08], [x - 1.92 + i * .2133, y - .10, z - .08]); }
+    // ---- the fish shop
+    { const [x, y, z] = S, w = p.wide ? 2.75 : 2.55; box(x - w - .1, x + w + .1, y - 1.25, y + 1.55, z - .55, z - .36, 3, 2); for (const s of [-2, 2]) box(x + s - .05, x + s + .05, y - .1, y + .05, 0, z - .4, 3, 4); const o = pen(x, y + .15, z - .32); o(rr(w, 1.3, .35), C.violet, .034, true, 1); for (let k = 0; k < 2; k++) { const c = []; for (let i = 0; i <= 40; i++) c.push(-w + .3 + i / 40 * (2 * w - .6), -.92 - k * .16 + sin(i * .9 + k) * .06); o(c, k ? C.blue : C.cyan, .026, false, .9); }
+      if (p.wide) { box(x - 2.4, x + 2.2, .55, 1.95, -.1, .02, 6, 0, .0); for (let i = 0; i < 2; i++) box(x - 2.4 + i * 2.35, x - .15 + i * 2.35, .1, 2.02, -.02, .08, 4, 4); box(x - 2.6, x + 2.4, 2.02, 2.2, 0, .45, 3, 4); } }
+    // left wall: a bar door under the flamingo, a fire stair
+    if (p.wide) { const x = F[0]; box(x - .55, x + .55, 0, 2.2, -.1, .04, 7, 5); box(x - .28, x + .28, 1.2, 1.9, -.1, .06, 2, 0, .9); box(x - 1.1, x + 1.1, 2.45, 2.62, 0, 1.1, 5, 6, 0, 0, .25); box(x - 2.6, x - 1.0, .8, 2.3, -.1, .02, 6, 0, .10); }
+    { const x0 = p.wide ? 3.1 : 5.6, x1 = x0 + 2.3; if (p.wide) for (const y of [9.4, 12.1]) { box(x0, x1, y, y + .06, 0, 1.0, 3, 4); for (let x = x0; x <= x1; x += .19) box(x - .012, x + .012, y, y + .8, .97, 1.0, 3, 4); box(x0, x1, y + .8, y + .84, .96, 1.01, 3, 4); } }
+    // street things: a hydrant, bins, cables on the wall, pipes, coolers
+    const hy = p.wide ? -2.0 : .35; box(hy - .13, hy + .13, 0, .55, 1.2, 1.46, 3, 5); box(hy - .17, hy + .17, .55, .63, 1.16, 1.5, 3, 5); box(hy - .08, hy + .08, .63, .75, 1.25, 1.41, 3, 5); box(hy - .24, hy + .24, .32, .44, 1.27, 1.39, 3, 5);
+    for (const x of p.wide ? [4.75, 7.6, -8.6] : [5.1]) { box(x - .045, x + .045, 0, 9, .02, .12, 3, 4); } for (const [x, y] of p.wide ? [[3.9, 4.55], [-1.0 + .9, 7.9]] : [[.2, 7.9]]) { box(x - .38, x + .38, y - .25, y + .25, 0, .55, 3, 3); box(x - .3, x + .3, y - .18, y + .18, .54, .57, 4, 4); }
+    for (const [x, c] of p.wide ? [[4.35, 6], [3.95, 6]] : [[.95, 6]]) { box(x - .17, x + .17, 0, .78, .35, .72, 3, c); box(x - .2, x + .2, .78, .84, .32, .75, 3, c); }
+    return { boxes: new Float32Array(B), tubes: new Float32Array(T) };
+  }
+  return { plan, build };
+})();
